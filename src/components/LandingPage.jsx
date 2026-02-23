@@ -142,6 +142,7 @@ export default function LandingPage({ onStart }) {
               className="w-full px-6 py-4 rounded-2xl bg-white/10 backdrop-blur-sm border-2 border-yellow-400/40 text-white text-center text-lg placeholder-yellow-200/40 focus:outline-none focus:border-yellow-400 focus:ring-2 focus:ring-yellow-400/30 transition-all duration-300"
               autoFocus
               maxLength={30}
+              style={{ marginBottom: '5px' }}
             />
             <AnimatePresence>
               {error && (
@@ -162,6 +163,7 @@ export default function LandingPage({ onStart }) {
             whileTap={{ scale: 0.95 }}
             type="submit"
             disabled={submitting}
+            style={{ marginBottom: '5px' }}
             className="w-full py-4 rounded-2xl bg-gradient-to-r from-yellow-400 via-yellow-500 to-yellow-600 text-red-900 font-bold text-lg tracking-wide shadow-lg shadow-yellow-500/30 hover:shadow-yellow-500/50 transition-all duration-300 cursor-pointer disabled:opacity-60 disabled:cursor-wait"
           >
             {submitting ? '⏳ Đang chuẩn bị...' : '🧧 Nhận Lì Xì'}
