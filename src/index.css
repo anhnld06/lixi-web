@@ -1,0 +1,126 @@
+@import "tailwindcss";
+
+@theme {
+  --color-red-envelope: #c0392b;
+  --color-red-dark: #8b0000;
+  --color-gold: #ffd700;
+  --color-gold-dark: #daa520;
+  --color-tet-red: #e74c3c;
+  --color-tet-crimson: #dc143c;
+  --font-family-tet: 'Dancing Script', cursive;
+}
+
+@font-face {
+  font-family: 'Dancing Script';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url('https://fonts.gstatic.com/s/dancingscript/v25/If2RXTr6YS-zF4S-kcSWSVi_szLgiuE.woff2') format('woff2');
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  overflow-x: hidden;
+}
+
+/* Firework animations */
+@keyframes firework-rise {
+  0% { transform: translateY(100vh) scale(0); opacity: 1; }
+  50% { opacity: 1; }
+  100% { transform: translateY(20vh) scale(1); opacity: 0; }
+}
+
+@keyframes firework-burst {
+  0% { transform: scale(0); opacity: 1; }
+  50% { opacity: 1; }
+  100% { transform: scale(1.5); opacity: 0; }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  25% { transform: translateY(-10px) rotate(5deg); }
+  50% { transform: translateY(-20px) rotate(0deg); }
+  75% { transform: translateY(-10px) rotate(-5deg); }
+}
+
+@keyframes twinkle {
+  0%, 100% { opacity: 0.3; transform: scale(0.8); }
+  50% { opacity: 1; transform: scale(1.2); }
+}
+
+@keyframes petal-fall {
+  0% { transform: translateY(-10vh) translateX(0) rotate(0deg); opacity: 1; }
+  100% { transform: translateY(110vh) translateX(100px) rotate(720deg); opacity: 0.3; }
+}
+
+@keyframes shake {
+  0%, 100% { transform: rotate(0deg); }
+  25% { transform: rotate(-5deg); }
+  50% { transform: rotate(5deg); }
+  75% { transform: rotate(-3deg); }
+}
+
+@keyframes pulse-gold {
+  0%, 100% { box-shadow: 0 0 5px rgba(255, 215, 0, 0.5); }
+  50% { box-shadow: 0 0 20px rgba(255, 215, 0, 0.8), 0 0 40px rgba(255, 215, 0, 0.4); }
+}
+
+@keyframes envelope-glow {
+  0%, 100% { filter: brightness(1); }
+  50% { filter: brightness(1.2); }
+}
+
+.animate-float { animation: float 4s ease-in-out infinite; }
+.animate-twinkle { animation: twinkle 2s ease-in-out infinite; }
+.animate-petal-fall { animation: petal-fall linear infinite; }
+.animate-shake { animation: shake 0.5s ease-in-out; }
+.animate-pulse-gold { animation: pulse-gold 2s ease-in-out infinite; }
+.animate-envelope-glow { animation: envelope-glow 2s ease-in-out infinite; }
+
+/* Custom scrollbar for history */
+.history-scroll::-webkit-scrollbar {
+  width: 4px;
+}
+.history-scroll::-webkit-scrollbar-track {
+  background: rgba(139, 0, 0, 0.2);
+  border-radius: 4px;
+}
+.history-scroll::-webkit-scrollbar-thumb {
+  background: rgba(255, 215, 0, 0.6);
+  border-radius: 4px;
+}
+
+/* Envelope flip */
+.envelope-container {
+  perspective: 1000px;
+}
+
+.envelope-inner {
+  transition: transform 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+  transform-style: preserve-3d;
+}
+
+.envelope-inner.flipped {
+  transform: rotateY(180deg);
+}
+
+.envelope-front, .envelope-back {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.envelope-back {
+  transform: rotateY(180deg);
+}
+
+/* Music button spin animation */
+@keyframes spin-music {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}

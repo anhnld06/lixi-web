@@ -1,0 +1,47 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Players collection
+    match /players/{playerId} {
+      // Anyone can read their own player data
+      allow read: if true;
+
+      // Allow create only if document doesn't exist
+      allow create: if true
+        && request.resource.data.keys().hasAll(['name', 'rewardsMap', 'opened', 'createdAt'])
+        && request.resource.data.name is string
+        && request.resource.data.name.size() > 0
+        && request.resource.data.name.size() <= 30
+        && request.resource.data.opened is list
+        && request.resource.data.opened.size() == 0;
+
+      // Allow update only for the 'opened' field, max 2 items
+      allow update: if true
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['opened'])
+        && request.resource.data.opened is list
+        && request.resource.data.opened.size() <= 2
+        && request.resource.data.opened.size() == resource.data.opened.size() + 1;
+    }
+
+    // Shared history collection
+    match /history/{entryId} {
+      // Anyone can read history
+      allow read: if true;
+
+      // Allow create with required fields (amount can be 0 for joke rewards)
+      allow create: if true
+        && request.resource.data.keys().hasAll(['name', 'amount', 'envelopeIndex', 'playerId', 'greeting', 'timestamp'])
+        && request.resource.data.name is string
+        && request.resource.data.amount is number
+        && request.resource.data.amount >= 0
+        && request.resource.data.envelopeIndex is number
+        && request.resource.data.envelopeIndex >= 0
+        && request.resource.data.envelopeIndex < 15;
+
+      // No updates or deletes allowed
+      allow update, delete: if false;
+    }
+  }
+}
